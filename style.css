@@ -368,11 +368,13 @@ body {
 }
 
 .cell.hint-cell {
-  background: linear-gradient(135deg, var(--hint-yellow), #fbbf24);
-  border-color: var(--hint-deep);
-  color: #92400e;
-  animation: hintFlash 0.6s ease infinite alternate;
+  background: linear-gradient(135deg, var(--hint-yellow), #fbbf24) !important;
+  border-color: var(--hint-deep) !important;
+  color: #92400e !important;
+  animation: hintFlash 0.4s ease infinite alternate;
   z-index: 3;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #d97706, 0 0 18px rgba(251,191,36,0.8) !important;
 }
 
 @keyframes hintFlash {
@@ -581,16 +583,21 @@ body {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
-  :root { --grid-size: min(28px, 6.5vw); --grid-cols: 14; }
-  .game-layout { flex-direction: column; align-items: center; padding: 0 12px 16px; }
+  :root { --grid-size: min(38px, 6.5vw); --grid-cols: 14; }
+  .game-layout { flex-direction: column; align-items: center; padding: 0 8px 16px; }
   .word-panel { max-width: 100%; width: 100%; }
   .word-list { flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .word-item { flex: 1 1 80px; justify-content: center; }
+  .grid-wrapper { padding: 10px; overflow-x: auto; max-width: 100vw; }
+  .grid-container { gap: 2px; }
 }
 
 @media (max-width: 480px) {
-  :root { --grid-size: 22px; }
+  :root { --grid-size: clamp(22px, 6.2vw, 32px); }
   .title { font-size: 1.8rem; }
   .controls { gap: 10px; }
   .btn { padding: 12px 22px; font-size: 0.88rem; }
+  .grid-wrapper { padding: 8px; }
+  .cell { font-size: clamp(0.6rem, 3.5vw, 0.85rem); border-radius: 4px; }
+  .site-header { padding: 24px 12px 18px; }
 }
