@@ -379,34 +379,43 @@ function markWordFound(word) {
 }
 
 /* ─── Hint ────────────────────────────────────── */
+let pendingHintWord = null;
+
 function showHint() {
   const unfound = words.filter(w => !foundWords.has(w));
   if (unfound.length === 0) return;
 
-  const hintWord = unfound[Math.floor(Math.random() * unfound.length)];
-  const positions = wordMap[hintWord];
-  if (!positions) return;
+  pendingHintWord = unfound[Math.floor(Math.random() * unfound.length)];
+  if (!wordMap[pendingHintWord]) return;
 
   clearSelection();
   clearHintColors();
 
-  // Flash cells
+  // Show modal FIRST – highlight fires when user taps "Got it!"
+  document.getElementById('hint-word-display').textContent = pendingHintWord;
+  openModal('hint-modal');
+}
+
+function applyHintHighlight() {
+  if (!pendingHintWord) return;
+  const positions = wordMap[pendingHintWord];
+  const li = document.getElementById(`word-${pendingHintWord}`);
+
+  // Highlight cells on board
   for (const { r, c } of positions) {
     getCell(r, c)?.classList.add('hint-cell');
   }
-
-  // Pulse word in list
-  const li = document.getElementById(`word-${hintWord}`);
   if (li) li.classList.add('hint-pulse');
 
-  // Show modal
-  document.getElementById('hint-word-display').textContent = hintWord;
-  openModal('hint-modal');
+  // Scroll grid into view on mobile
+  document.querySelector('.grid-wrapper')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
+  // Auto-clear after 4 seconds
   hintTimeout = setTimeout(() => {
     clearHintColors();
-    li?.classList.remove('hint-pulse');
-  }, 3000);
+  }, 4000);
+
+  pendingHintWord = null;
 }
 
 function clearHintColors() {
@@ -417,7 +426,7 @@ function clearHintColors() {
 
 function closeHintModal() {
   closeModal('hint-modal');
-  clearHintColors();
+  applyHintHighlight(); // highlight AFTER modal closes so cells are visible
 }
 
 /* ─── Solve ───────────────────────────────────── */
