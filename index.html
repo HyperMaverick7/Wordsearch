@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarah's Word Search ✨</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-glow"></div>
+    <div class="header-content">
+      <div class="sparkles-row">
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span>
+      </div>
+      <h1 class="title">Sarah's Word Search</h1>
+      <p class="subtitle">Find all the wonderful words hidden in the grid!</p>
+      <div class="score-ribbon">
+        <div class="score-pill">
+          <span class="score-icon">🌸</span>
+          <span id="found-count">0</span> / <span id="total-count">8</span> found
+        </div>
+        <div class="score-pill timer-pill">
+          <span class="score-icon">⏱</span>
+          <span id="timer">00:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main game area -->
+  <main class="game-layout">
+
+    <!-- Word list panel -->
+    <aside class="word-panel">
+      <div class="panel-header">
+        <span class="panel-icon">🔍</span>
+        <h2>Find These Words</h2>
+      </div>
+      <ul class="word-list" id="word-list"></ul>
+
+      <div class="directions-legend">
+        <p class="legend-title">Words can go:</p>
+        <div class="legend-items">
+          <span>→ Horizontal</span>
+          <span>↓ Vertical</span>
+          <span>↘ Diagonal</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Grid -->
+    <section class="grid-section">
+      <div class="grid-wrapper">
+        <div class="grid-container" id="grid"></div>
+      </div>
+
+      <!-- Selection feedback toast -->
+      <div class="selection-bar" id="selection-bar">
+        <span id="selection-text">Click letters to select a word</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-hint" id="btn-hint" onclick="showHint()">
+      <span class="btn-icon">💡</span>
+      <span>Hint</span>
+    </button>
+    <button class="btn btn-solve" id="btn-solve" onclick="solvePuzzle()">
+      <span class="btn-icon">🔓</span>
+      <span>Solve</span>
+    </button>
+    <button class="btn btn-new" onclick="newGame()">
+      <span class="btn-icon">🎲</span>
+      <span>New Game</span>
+    </button>
+  </div>
+
+  <!-- Win modal -->
+  <div class="modal-overlay" id="win-modal">
+    <div class="modal-card">
+      <div class="confetti-burst" id="confetti-container"></div>
+      <div class="modal-emoji">🎉</div>
+      <h2 class="modal-title">Amazing, Sarah!</h2>
+      <p class="modal-body">You found all the words!<br>You're an absolute legend ✨</p>
+      <div class="modal-time">Completed in <strong id="modal-time">00:00</strong></div>
+      <button class="btn btn-new modal-btn" onclick="newGame(); closeModal()">
+        <span class="btn-icon">🎲</span> Play Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Hint modal -->
+  <div class="modal-overlay" id="hint-modal">
+    <div class="modal-card hint-modal-card">
+      <div class="modal-emoji">💡</div>
+      <h2 class="modal-title">Hint!</h2>
+      <p class="modal-body">Look for: <strong id="hint-word-display"></strong></p>
+      <p class="hint-sub">Watch for the highlighted cells on the board!</p>
+      <button class="btn btn-new modal-btn" onclick="closeHintModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Solve confirm modal -->
+  <div class="modal-overlay" id="solve-modal">
+    <div class="modal-card">
+      <div class="modal-emoji">🤔</div>
+      <h2 class="modal-title">Reveal All?</h2>
+      <p class="modal-body">This will show all word positions and end the game.</p>
+      <div class="modal-actions">
+        <button class="btn btn-solve modal-btn" onclick="confirmSolve()">Yes, reveal!</button>
+        <button class="btn btn-hint modal-btn" onclick="closeSolveModal()">Keep playing</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
